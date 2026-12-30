@@ -1,0 +1,110 @@
+<HTML>
+<HEAD>
+<TITLE>INLINE HEATER</TITLE>
+</HEAD>
+<BODY>
+<H2>Inline Heater Assembly</H2>
+
+<HR>
+<H2>Heater Element Calculator</H2>
+
+<img src="wire_power_formula.svg" style="width: 25%; height: auto;">
+<BR>
+<H4>Select a power supply</H4>
+<button type="button" onclick="voltage_input.value = '5';"><B>5 V</B></button>
+<button type="button" onclick="voltage_input.value = '12';"><B>12 V</B></button>
+<button type="button" onclick="voltage_input.value = '24';"><B>24 V</B></button>
+<button type="button" onclick="voltage_input.value = '36';"><B>36 V</B></button>
+<button type="button" onclick="voltage_input.value = '48';"><B>48 V</B></button>
+<button type="button" onclick="voltage_input.value = '120';"><B>120 V</B></button>
+<button type="button" onclick="voltage_input.value = '240';"><B>240 V</B></button>
+<BR>
+<H4>Leave any blank</H4>
+Voltage:<input type="number" value="" onclick="this.select()" id="voltage_input"> <B>volts</B><BR>
+Resistance:<input type="number" value="" onclick="this.select()" id="resistance_input"> <B>ohms/ft</B> (typically found in a product's description)<BR>
+Wire Length:<input type="number" value="" onclick="this.select()" id="length_input"> <B>ft</B><BR>
+Power Draw:<input type="number" value="" onclick="this.select()" id="power_input"> <B>watts</B><BR>
+<BR>
+<button type="button" onclick="solveVoltage();">find <B>Voltage</B></button>
+<button type="button" onclick="solveResistance();">find <B>Resistance</B></button>
+<button type="button" onclick="solveLength();">find <B>Wire Length</B></button>
+<button type="button" onclick="solvePower();">find <B>Power Draw</B></button>
+<BR><BR>
+<div id="output_value"><B>Choose any value you would like to solve.</B></div>
+<BR>
+<div id="recommended_amp"><B>The recommended amperage will be calculated.</B></div>
+<BR>
+
+<HR>
+<SCRIPT>
+
+const voltage_input = document.getElementById("voltage_input");
+const resistance_input = document.getElementById("resistance_input");
+const length_input = document.getElementById("length_input");
+const power_input = document.getElementById("power_input");
+
+function solveVoltage()
+{
+	let R = resistance_input.value;
+	let L = length_input.value;
+	let P = power_input.value;
+	let V = Math.sqrt(L * P * R);
+	
+	voltage_input.value = V.toFixed(2);
+	output_value.innerHTML = "<B>"+V.toFixed(2)+" volts</B>";
+	
+	let A = (P / V);
+	let recommended_amps = A / 0.80;
+	recommended_amp.innerHTML = "The recommended amperage is <B>greater than or equal to "+recommended_amps.toFixed(2)+" Amps.</B>";
+}
+
+function solveResistance()
+{
+	let V = voltage_input.value;
+	let L = length_input.value;
+	let P = power_input.value;
+	let R = V * V / (L * P);
+	
+	resistance_input.value = R.toFixed(2);
+	output_value.innerHTML = "<B>"+R.toFixed(2)+" ohms/ft</B>";
+	
+	let A = (P / V);
+	let recommended_amps = A / 0.80;
+	recommended_amp.innerHTML = "The recommended amperage is <B>greater than or equal to "+recommended_amps.toFixed(2)+" Amps.</B>";
+}
+
+function solveLength()
+{
+	let V = voltage_input.value;
+	let R = resistance_input.value;
+	let P = power_input.value;
+	let L = V * V / (P * R);
+	
+	length_input.value = L.toFixed(2);
+	output_value.innerHTML = "<B>"+L.toFixed(2)+" ft</B>";
+	
+	let A = (P / V);
+	let recommended_amps = A / 0.80;
+	recommended_amp.innerHTML = "The recommended amperage is <B>greater than or equal to "+recommended_amps.toFixed(2)+" Amps.</B>";
+}
+
+function solvePower()
+{
+	let V = voltage_input.value ;
+	let L = length_input.value;
+	let R = resistance_input.value;
+	let P = V * V / (L * R);
+	
+	power_input.value = P.toFixed(2);
+	output_value.innerHTML = "<B>"+P.toFixed(2)+" watts</B>";
+	
+	let A = (P / V);
+	let recommended_amps = A / 0.80;
+	recommended_amp.innerHTML = "The recommended amperage is <B>greater than or equal to "+recommended_amps.toFixed(2)+" Amps.</B>";
+}
+
+</SCRIPT>
+
+</BODY>
+</HTML>
+
