@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Power formula P equals V squared divided by R times L with variable definitions">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #64748b; letter-spacing: 0.4px; }
+      .formula-sym { font-family: Georgia, "Times New Roman", serif; font-size: 44px; font-style: italic; fill: #0f172a; }
+      .formula-op { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 40px; font-weight: 400; fill: #334155; }
+      .formula-exp { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; fill: #0f172a; }
+      .frac-line { stroke: #0f172a; stroke-width: 3; stroke-linecap: round; }
+      .divider { stroke: #e2e8f0; stroke-width: 1.5; }
+      .var-badge { fill: #e0f2fe; stroke: #7dd3fc; stroke-width: 1.2; }
+      .var-sym { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-style: italic; font-weight: 700; fill: #0369a1; }
+      .var-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; fill: #1e293b; }
+      .var-unit { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #475569; }
+    </style>
+  </defs>
+
+  
+  <rect class="bg" x="10" y="10" width="740" height="320" rx="14" />
+
+  
+  <text class="title" x="38" y="42">UNIFORM WIRE POWER FORMULA</text>
+
+  
+  <g transform="translate(46, 175)">
+    <text class="formula-sym" x="0" y="12">P</text>
+    <text class="formula-op" x="42" y="10">=</text>
+
+    
+    <text class="formula-sym" x="148" y="-22">V</text>
+    <text class="formula-exp" x="178" y="-38">2</text>
+
+    
+    <line class="frac-line" x1="92" y1="0" x2="256" y2="0" />
+
+    
+    <text class="formula-sym" x="106" y="46">R</text>
+    <text class="formula-op" x="152" y="44">·</text>
+    <text class="formula-sym" x="184" y="46">L</text>
+  </g>
+
+  
+  <line class="divider" x1="340" y1="64" x2="340" y2="296" />
+
+  
+  <g transform="translate(368, 74)">
+    
+    <rect class="var-badge" x="0" y="0" width="34" height="34" rx="7" />
+    <text class="var-sym" x="17" y="24" text-anchor="middle">P</text>
+    <text class="var-label" x="48" y="23">Power in watts <tspan class="var-unit">(W)</tspan></text>
+
+    
+    <rect class="var-badge" x="0" y="54" width="34" height="34" rx="7" />
+    <text class="var-sym" x="17" y="78" text-anchor="middle">V</text>
+    <text class="var-label" x="48" y="77">Voltage in volts <tspan class="var-unit">(V)</tspan></text>
+
+    
+    <rect class="var-badge" x="0" y="108" width="34" height="34" rx="7" />
+    <text class="var-sym" x="17" y="132" text-anchor="middle">R</text>
+    <text class="var-label" x="48" y="131">Resistance per foot <tspan class="var-unit">(ohms/ft)</tspan></text>
+
+    
+    <rect class="var-badge" x="0" y="162" width="34" height="34" rx="7" />
+    <text class="var-sym" x="17" y="186" text-anchor="middle">L</text>
+    <text class="var-label" x="48" y="185">Length of the wire in feet <tspan class="var-unit">(ft)</tspan></text>
+  </g>
+</svg>
